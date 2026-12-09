@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gracious Iminza · Graduation Celebration 2026</title>
+  <style>
+    /* ====== GLOBAL RESET & FONTS ====== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(145deg, #fdf8f2 0%, #fff6eb 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      line-height: 1.5;
+      color: #2e241f;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ====== SAKURA PETALS LAYER ====== */
+    .sakura-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.55;
+      animation: petalFall linear infinite;
+      filter: drop-shadow(0 0 6px rgba(255, 182, 193, 0.5));
+    }
+
+    @keyframes petalFall {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.65; }
+      90% { opacity: 0.65; }
+      100% { transform: translateY(110vh) translateX(60px) rotate(360deg); opacity: 0; }
+    }
+
+    /* ====== ANIME LOADER OVERLAY ====== */
+    .anime-loader {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, #fff6eb, #f5e3d2 70%, #efd9c4);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.6rem;
+      transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .anime-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-chibi {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .loader-chibi .chibi {
+      font-size: 4.5rem;
+      animation: chibiBounce 1.6s infinite ease-in-out;
+      filter: drop-shadow(0 0 20px #ffb88c);
+    }
+
+    .loader-chibi .chibi:nth-child(1) { animation-delay: 0s; }
+    .loader-chibi .chibi:nth-child(2) { animation-delay: 0.3s; font-size: 3.5rem; }
+    .loader-chibi .chibi:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes chibiBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-18px) scale(1.08); }
+    }
+
+    .loader-ring {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 2px dashed #e4b38b;
+      border-radius: 50%;
+      animation: spinRing 8s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-text {
+      font-size: 1.3rem;
+      letter-spacing: 6px;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: #9b6e48;
+      background: rgba(255, 245, 235, 0.8);
+      padding: 0.75rem 2.5rem;
+      border-radius: 100px;
+      backdrop-filter: blur(6px);
+      border: 1px solid #f0dccb;
+      box-shadow: 0 8px 25px rgba(190, 140, 90, 0.25);
+      animation: textGlow 2.2s infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes textGlow {
+      from { letter-spacing: 6px; opacity: 0.85; }
+      to { letter-spacing: 9px; opacity: 1; text-shadow: 0 0 16px #ffd7b5; }
+    }
+
+    .loader-bar-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .loader-bar {
+      width: 280px;
+      height: 7px;
+      background: #f0dfd0;
+      border-radius: 100px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e4b38b, #c98a5a, #e4b38b);
+      background-size: 200% 100%;
+      border-radius: 100px;
+      animation: loadProgress 2.6s cubic-bezier(0.34, 1.2, 0.64, 1) forwards,
+                 shimmer 1.5s infinite;
+    }
+
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      20% { width: 20%; }
+      50% { width: 55%; }
+      80% { width: 85%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .loader-percent {
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      color: #b48a5c;
+      font-weight: 500;
+    }
+
+    /* ====== FLOATING ANIME PARTICLES ====== */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      font-size: 1.6rem;
+      opacity: 0.65;
+      animation: floatUp 10s linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 200, 150, 0.6));
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.7; }
+      100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* ====== MAIN CARD ====== */
+    .graduation-card {
+      max-width: 1200px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      border-radius: 3.5rem 3.5rem 3rem 3rem;
+      box-shadow: 0 35px 65px -15px rgba(168, 120, 80, 0.3),
+                  0 0 0 1px rgba(255, 245, 235, 0.9) inset,
+                  0 0 0 2px rgba(255, 215, 175, 0.5);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      animation: softGlow 4s infinite alternate;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes softGlow {
+      0% { box-shadow: 0 35px 65px -15px rgba(168, 120, 80, 0.2), 0 0 0 1px rgba(255, 245, 235, 0.9) inset, 0 0 0 2px rgba(255, 215, 175, 0.5); }
+      100% { box-shadow: 0 45px 85px -15px rgba(190, 140, 90, 0.4), 0 0 0 1px #fffaee inset, 0 0 0 3px rgba(255, 190, 130, 0.7); }
+    }
+
+    /* ====== HEADER SECTION ====== */
+    .header-section {
+      text-align: center;
+      padding: 3rem 2rem 2rem 2rem;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255, 235, 215, 0.85) 0%, transparent 70%);
+    }
+
+    .header-section::after {
+      content: "🎓";
+      font-size: 3.2rem;
+      position: absolute;
+      top: 0.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.7;
+      filter: drop-shadow(0 6px 10px rgba(200, 150, 100, 0.3));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    .graduation-badge {
+      display: inline-block;
+      background: #fbe9d7;
+      color: #8b5e3c;
+      padding: 0.6rem 2rem;
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: 1px solid #e9cfb6;
+      box-shadow: 0 6px 14px rgba(180, 130, 80, 0.1);
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .graduation-card h1 {
+      font-size: clamp(2.8rem, 12vw, 5.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #3a2a1e;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 2px 10px rgba(255, 210, 160, 0.5);
+    }
+
+    .graduation-card h1 span {
+      background: linear-gradient(145deg, #b57c4a, #9b6638);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-style: italic;
+      padding-right: 0.2rem;
+    }
+
+    .subhead {
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: #6b4e36;
+      margin-bottom: 0.5rem;
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .subhead .date {
+      background: #e7d7c4;
+      padding: 0.2rem 1.2rem;
+      border-radius: 100px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #4f3624;
+      letter-spacing: 0.5px;
+      position: relative;
+    }
+
+    .subhead .date::after {
+      content: "✨";
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      font-size: 0.9rem;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    /* ====== PHOTO GALLERY ====== */
+    .gallery-section {
+      padding: 1rem 2rem 1.5rem 2rem;
+    }
+
+    .gallery-title {
+      text-align: center;
+      font-size: 0.9rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #b48a5c;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .gallery-title::before,
+    .gallery-title::after {
+      content: "";
+      height: 1px;
+      width: 60px;
+      background: linear-gradient(90deg, transparent, #dbbd9c, transparent);
+    }
+
+    .gallery-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.8rem;
+      padding: 0.5rem 0 1rem;
+    }
+
+    .photo-slot {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: #faf1e9;
+      box-shadow: 0 15px 25px -8px rgba(150, 110, 70, 0.2),
+                  inset 0 0 0 3px #fff9f2,
+                  inset 0 0 0 5px #f3ddcb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .photo-slot:hover {
+      transform: scale(1.09) translateY(-6px);
+      box-shadow: 0 25px 35px -10px #b48a5c, inset 0 0 0 3px #fff9f2, inset 0 0 0 5px #e6c8ae;
+    }
+
+    .photo-slot:empty::before {
+      content: "📷";
+      font-size: 2.4rem;
+      opacity: 0.6;
+      filter: grayscale(0.3);
+      transition: 0.3s;
+    }
+
+    .photo-slot:empty::after {
+      content: "add photo";
+      position: absolute;
+      bottom: 12px;
+      font-size: 0.6rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #b48a5c;
+      opacity: 0.8;
+      font-weight: 500;
+    }
+
+    .photo-slot[style*="background-image"]:empty::before,
+    .photo-slot[style*="background-image"]:empty::after {
+      display: none;
+    }
+
+    /* ====== MESSAGE SECTION ====== */
+    .message-section {
+      padding: 1.5rem 2.5rem 2rem;
+      background: rgba(255, 248, 240, 0.6);
+      margin: 0 2rem 2rem 2rem;
+      border-radius: 2.5rem;
+      border: 1px solid #f0dfd0;
+      box-shadow: 0 12px 25px -12px rgba(160, 120, 80, 0.15);
+      backdrop-filter: blur(4px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message-section::before {
+      content: "✨";
+      position: absolute;
+      font-size: 2rem;
+      top: 5px;
+      left: 15px;
+      opacity: 0.25;
+      animation: twinkle 3s infinite alternate;
+    }
+
+    .message-section::after {
+      content: "🌸";
+      position: absolute;
+      font-size: 2.5rem;
+      bottom: -5px;
+      right: 10px;
+      opacity: 0.2;
+      animation: float 5s infinite;
+    }
+
+    .message-section p {
+      font-size: 1.25rem;
+      font-weight: 300;
+      line-height: 1.7;
+      text-align: center;
+      color: #4e3a2b;
+      font-style: italic;
+      max-width: 750px;
+      margin: 0 auto;
+      letter-spacing: 0.2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .message-section p i {
+      font-style: normal;
+      font-weight: 500;
+      color: #9b6e48;
+    }
+
+    .signature {
+      text-align: right;
+      font-size: 1rem;
+      color: #b48a5c;
+      margin-top: 1rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    /* ====== FOOTER DECO ====== */
+    .footer-deco {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 0.5rem 2rem 2rem;
+      font-size: 1.4rem;
+      opacity: 0.6;
+      color: #b48a5c;
+    }
+
+    .footer-deco span {
+      animation: twinkle 3s infinite alternate;
+    }
+
+    .footer-deco span:nth-child(2) { animation-delay: 0.8s; }
+    .footer-deco span:nth-child(3) { animation-delay: 1.5s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* ====== PHOTO POPUP MODAL ====== */
+    .photo-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(60, 40, 25, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s;
+    }
+
+    .photo-modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .photo-modal {
+      background: linear-gradient(160deg, #fffaf5, #fdf2e7);
+      max-width: 520px;
+      width: 100%;
+      border-radius: 2.8rem;
+      padding: 2.2rem 2rem 1.8rem;
+      box-shadow: 0 40px 80px -20px rgba(80, 50, 20, 0.5),
+                  0 0 0 1px #ffe8d4 inset,
+                  0 0 0 3px #f5d8be;
+      text-align: center;
+      position: relative;
+      transform: scale(0.85) translateY(20px);
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1px solid #f0dccb;
+    }
+
+    .photo-modal-overlay.active .photo-modal {
+      transform: scale(1) translateY(0);
+    }
+
+    .photo-modal .modal-anime-char {
+      font-size: 3.2rem;
+      display: block;
+      margin-bottom: 0.3rem;
+      animation: chibiBounce 2s infinite ease-in-out;
+      filter: drop-shadow(0 0 14px #ffb88c);
+    }
+
+    .photo-modal .modal-anime-stars {
+      font-size: 1.5rem;
+      letter-spacing: 10px;
+      margin-bottom: 0.8rem;
+      color: #dba976;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    .photo-modal .modal-photo-preview {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1.2rem;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 12px 25px -8px rgba(150, 110, 70, 0.3),
+                  inset 0 0 0 3px #fff9f2,
+                  inset 0 0 0 5px #f3ddcb;
+    }
+
+    .photo-modal .modal-message {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #4e3a2b;
+      font-style: italic;
+      font-weight: 300;
+      max-width: 400px;
+      margin: 0 auto 1rem;
+      position: relative;
+    }
+
+    .photo-modal .modal-message::before {
+      content: "“";
+      font-size: 2.8rem;
+      color: #dbbd9c;
+      position: absolute;
+      left: -12px;
+      top: -18px;
+      font-family: serif;
+    }
+
+    .photo-modal .modal-message::after {
+      content: "”";
+      font-size: 2.8rem;
+      color: #dbbd9c;
+      position: absolute;
+      right: -12px;
+      bottom: -28px;
+      font-family: serif;
+    }
+
+    .photo-modal .modal-signature {
+      font-size: 0.95rem;
+      color: #b48a5c;
+      letter-spacing: 1.5px;
+      margin-top: 1rem;
+      font-weight: 400;
+    }
+
+    .photo-modal .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #b48a5c;
+      background: none;
+      border: none;
+      transition: transform 0.25s, color 0.25s;
+      line-height: 1;
+      font-weight: 300;
+      padding: 0.2rem 0.5rem;
+      border-radius: 100px;
+    }
+
+    .photo-modal .modal-close:hover {
+      transform: rotate(90deg) scale(1.2);
+      color: #8b5e3c;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 700px) {
+      body { padding: 0.8rem; }
+      .graduation-card { border-radius: 2rem; }
+      .header-section { padding: 2.5rem 1rem 1.5rem; }
+      .header-section::after { font-size: 2.5rem; top: 0rem; }
+      .graduation-badge { font-size: 0.75rem; padding: 0.4rem 1.2rem; }
+      .subhead { font-size: 1.2rem; gap: 0.6rem; }
+      .gallery-grid { gap: 1.2rem; }
+      .photo-slot { width: 120px; height: 120px; }
+      .photo-slot:empty::before { font-size: 2rem; }
+      .photo-slot:empty::after { bottom: 8px; font-size: 0.5rem; }
+      .message-section { margin: 0 1rem 1.5rem; padding: 1.2rem 1.2rem 1.5rem; }
+      .message-section p { font-size: 1.1rem; }
+      .loader-char { font-size: 4rem; }
+      .loader-text { font-size: 1rem; padding: 0.5rem 1.5rem; }
+      .photo-modal { padding: 1.8rem 1.2rem 1.4rem; border-radius: 2rem; }
+      .photo-modal .modal-message { font-size: 1rem; }
+      .photo-modal .modal-message::before,
+      .photo-modal .modal-message::after { font-size: 2rem; }
+      .photo-modal .modal-message::before { left: -6px; top: -12px; }
+      .photo-modal .modal-message::after { right: -6px; bottom: -20px; }
+    }
+
+    @media (max-width: 480px) {
+      .photo-slot { width: 100px; height: 100px; }
+      .photo-slot:empty::after { content: "📸"; font-size: 0.8rem; }
+      .photo-slot:empty::before { font-size: 1.8rem; }
+      .gallery-title::before,
+      .gallery-title::after { width: 30px; }
+      .loader-chibi .chibi { font-size: 3rem; }
+      .loader-chibi .chibi:nth-child(2) { font-size: 2.4rem; }
+      .loader-ring { width: 130px; height: 130px; }
+      .loader-bar { width: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== SAKURA PETALS (JS generated) ====== -->
+  <div class="sakura-layer" id="sakuraLayer"></div>
+
+  <!-- ====== ANIME LOADER ====== -->
+  <div class="anime-loader" id="animeLoader">
+    <div class="loader-chibi">
+      <div class="loader-ring"></div>
+      <span class="chibi">🌸</span>
+      <span class="chibi">🎓</span>
+      <span class="chibi">✨</span>
+    </div>
+    <div class="loader-text">Celebrating Gracious</div>
+    <div class="loader-bar-wrapper">
+      <div class="loader-bar">
+        <div class="loader-bar-fill"></div>
+      </div>
+      <div class="loader-percent">loading magic…</div>
+    </div>
+  </div>
+
+  <!-- ====== MAIN CARD ====== -->
+  <div class="graduation-card">
+    <!-- HEADER -->
+    <div class="header-section">
+      <div class="graduation-badge">🎓 Class of 2026</div>
+      <h1>Gracious <span>Iminza</span></h1>
+      <div class="subhead">
+        <span>graduation celebration</span>
+        <span class="date">✨ 10th December 2026 ✨</span>
+      </div>
+    </div>
+
+    <!-- PHOTO GALLERY – 5 SLOTS -->
+    <div class="gallery-section">
+      <div class="gallery-title">moments & memories</div>
+      <div class="gallery-grid" id="photoGallery">
+        <div class="photo-slot" data-slot="1" style="background-image: url('');" data-message=""></div>
+        <div class="photo-slot" data-slot="2" style="background-image: url('');" data-message=""></div>
+        <div class="photo-slot" data-slot="3" style="background-image: url('');" data-message=""></div>
+        <div class="photo-slot" data-slot="4" style="background-image: url('');" data-message=""></div>
+        <div class="photo-slot" data-slot="5" style="background-image: url('');" data-message=""></div>
+      </div>
+    </div>
+
+    <!-- MESSAGE -->
+    <div class="message-section">
+      <p>
+        “To the world you are one person, but to me you are the world. <br>
+        <i>Gracious,</i> your dedication and light have brought you here. <br>
+        Congratulations on your graduation — I’m so incredibly proud of you.”
+      </p>
+      <div class="signature">— With all my love, your sibling</div>
+    </div>
+
+    <!-- DECORATIVE FOOTER -->
+    <div class="footer-deco">
+      <span>✦</span>
+      <span>🎉</span>
+      <span>✦</span>
+    </div>
+  </div>
+
+  <!-- ====== PHOTO POPUP MODAL ====== -->
+  <div class="photo-modal-overlay" id="photoModalOverlay">
+    <div class="photo-modal" id="photoModal">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>
+      <span class="modal-anime-char">🌸✨</span>
+      <div class="modal-anime-stars">✦ ✧ ✦</div>
+      <div class="modal-photo-preview" id="modalPhotoPreview"></div>
+      <div class="modal-message" id="modalMessage">Message here</div>
+      <div class="modal-signature" id="modalSignature">— With love</div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // 1. ANIME LOADER — hide after 3 seconds
+    // ============================================================
+    (function() {
+      const loader = document.getElementById('animeLoader');
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          loader.classList.add('hidden');
+        }, 3000);
+      });
+    })();
+
+    // ============================================================
+    // 2. SAKURA PETALS (JS generated)
+    // ============================================================
+    (function createSakuraPetals() {
+      const layer = document.getElementById('sakuraLayer');
+      const petals = ['🌸', '🌺', '🌷', '💮', '🏵️', '🌸', '🌸'];
+      const count = 22;
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.textContent = petals[Math.floor(Math.random() * petals.length)];
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.animationDuration = 8 + Math.random() * 12 + 's';
+        petal.style.animationDelay = Math.random() * 15 + 's';
+        petal.style.fontSize = (0.8 + Math.random() * 1.6) + 'rem';
+        petal.style.opacity = 0.3 + Math.random() * 0.45;
+        layer.appendChild(petal);
+      }
+    })();
+
+    // ============================================================
+    // 3. FLOATING ANIME PARTICLES (fixed, subtle)
+    // ============================================================
+    (function createParticles() {
+      const symbols = ['✨', '⭐', '💫', '🌟', '🎓', '💖', '🦋'];
+      const particleCount = 16;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDuration = 7 + Math.random() * 10 + 's';
+        particle.style.animationDelay = Math.random() * 10 + 's';
+        particle.style.fontSize = (0.9 + Math.random() * 1.8) + 'rem';
+        particle.style.opacity = 0.3 + Math.random() * 0.4;
+        document.body.appendChild(particle);
+      }
+    })();
+
+    // ============================================================
+    // 4. PHOTO GALLERY + POPUP MODAL
+    // ============================================================
+    (function() {
+      // ----------------------------------------------------------
+      // PASTE YOUR 4-5 IMAGE URLs HERE
+      // Also customise the popup message for each photo!
+      // ----------------------------------------------------------
+      const imageUrls = [
+        "", // slot 1
+        "", // slot 2
+        "", // slot 3
+        "", // slot 4
+        ""  // slot 5
+      ];
+
+      // Custom popup messages for each photo (editable!)
+      const photoMessages = [
+        "The day you started this journey, I knew you'd shine. Every step you took was a step toward greatness. I'm so proud of the person you've become, SIZ!",
+        "Remember all those late nights and early mornings? They were worth it. You've proven that dedication and faith can move mountains. Keep shining!",
+        "You've always been the light in our family — now the whole world gets to see it. Go chase those dreams, because you were born to fly.",
+        "From little sister to graduate — you've grown into someone truly remarkable. The world is yours, and I can't wait to see where you go next.",
+        "This is just the beginning, SIZ. Your story is only getting started. Dream big, laugh often, and never forget how loved you are."
+      ];
+
+      const signatures = [
+        "— With endless pride, your sibling",
+        "— Always cheering for you",
+        "— Your biggest fan",
+        "— Forever proud of you",
+        "— With all my heart"
+      ];
+
+      // Set up photo slots
+      const slots = document.querySelectorAll('.photo-slot');
+      const modalOverlay = document.getElementById('photoModalOverlay');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalPhotoPreview = document.getElementById('modalPhotoPreview');
+      const modalMessage = document.getElementById('modalMessage');
+      const modalSignature = document.getElementById('modalSignature');
+
+      function applyPhotos() {
+        slots.forEach((slot, index) => {
+          if (imageUrls[index] && imageUrls[index].trim() !== '') {
+            slot.style.backgroundImage = `url('${imageUrls[index]}')`;
+          } else {
+            slot.style.backgroundImage = '';
+          }
+        });
+      }
+
+      // Open modal with the clicked photo's info
+      function openModal(index) {
+        // Set the preview image
+        if (imageUrls[index] && imageUrls[index].trim() !== '') {
+          modalPhotoPreview.style.backgroundImage = `url('${imageUrls[index]}')`;
+        } else {
+          modalPhotoPreview.style.backgroundImage = 'none';
+          modalPhotoPreview.style.background = '#faf1e9';
+          modalPhotoPreview.style.display = 'flex';
+          modalPhotoPreview.style.alignItems = 'center';
+          modalPhotoPreview.style.justifyContent = 'center';
+          modalPhotoPreview.textContent = '📷';
+          modalPhotoPreview.style.fontSize = '2.5rem';
+          modalPhotoPreview.style.color = '#b48a5c';
+          modalPhotoPreview.style.opacity = '0.6';
+        }
+
+        // Set message and signature
+        modalMessage.textContent = photoMessages[index] || "You are amazing, Gracious! Keep shining bright.";
+        modalSignature.textContent = signatures[index] || "— With love";
+
+        // Show modal
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Close modal
+      function closeModal() {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+        // Reset preview styling (will be set fresh next time)
+        modalPhotoPreview.style.display = 'block';
+        modalPhotoPreview.style.alignItems = '';
+        modalPhotoPreview.style.justifyContent = '';
+        modalPhotoPreview.textContent = '';
+      }
+
+      // Attach click events to slots
+      slots.forEach((slot, index) => {
+        slot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          // If empty, let the user add an image via prompt
+          if (!imageUrls[index] || imageUrls[index].trim() === '') {
+            const newUrl = prompt(`✨ Add an image for photo slot ${index+1} (leave empty to cancel):`, '');
+            if (newUrl !== null && newUrl.trim() !== '') {
+              imageUrls[index] = newUrl.trim();
+              applyPhotos();
+              // After setting, open the modal to show the message
+              setTimeout(() => openModal(index), 150);
+            } else if (newUrl !== null && newUrl.trim() === '') {
+              // If user just clicked OK with empty, still show the message
+              openModal(index);
+            }
+          } else {
+            // Image exists — open modal
+            openModal(index);
+          }
+        });
+        slot.title = `Click to view memory ${index+1}`;
+      });
+
+      // Close modal events
+      modalCloseBtn.addEventListener('click', closeModal);
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+          closeModal();
+        }
+      });
+
+      // Initialize
+      applyPhotos();
+
+      // Expose to console for easy editing
+      window.graciousGallery = {
+        imageUrls,
+        photoMessages,
+        applyPhotos,
+        refresh: applyPhotos
+      };
+    })();
+
+    // ============================================================
+    // 5. EXTRA ANIME MAGIC: console greeting
+    // ============================================================
+    (function extraAnimeMagic() {
+      console.log('%c🌸 Anime graduation page for Gracious — Class of 2026! 🌸', 'background: #fbe9d7; color: #8b5e3c; font-size: 16px; padding: 8px 16px; border-radius: 100px;');
+      console.log('📸 Click any photo circle to open a heartfelt message.');
+      console.log('💡 Edit imageUrls and photoMessages in the script to personalise everything.');
+    })();
+  </script>
+</body>
+</html>
