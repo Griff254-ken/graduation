@@ -195,6 +195,100 @@
       100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
     }
 
+    /* ====== MUSIC PLAYER BUTTON ====== */
+    .music-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 10001;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: rgba(255, 250, 245, 0.92);
+      backdrop-filter: blur(6px);
+      border: 2px solid #f0dccb;
+      box-shadow: 0 10px 25px -6px rgba(160, 120, 80, 0.4),
+                  inset 0 0 0 2px #fff9f2;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      transition: all 0.3s ease;
+      color: #b48a5c;
+      animation: musicPulse 2.5s infinite alternate;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 15px 30px -6px #b48a5c, inset 0 0 0 2px #fff9f2;
+    }
+
+    .music-btn:active {
+      transform: scale(0.96);
+    }
+
+    .music-btn.playing {
+      animation: musicPulse 1s infinite alternate, spinNote 3s linear infinite;
+      background: #fbe9d7;
+      border-color: #e4b38b;
+    }
+
+    @keyframes musicPulse {
+      0% { box-shadow: 0 10px 25px -6px rgba(160, 120, 80, 0.3), inset 0 0 0 2px #fff9f2; }
+      100% { box-shadow: 0 15px 35px -4px rgba(200, 150, 100, 0.6), inset 0 0 0 2px #fff9f2; }
+    }
+
+    @keyframes spinNote {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .music-btn .music-note {
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+
+    .music-btn.playing .music-note {
+      animation: noteBounce 0.8s infinite alternate;
+    }
+
+    @keyframes noteBounce {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-4px) scale(1.15); }
+    }
+
+    /* Music tooltip */
+    .music-tooltip {
+      position: fixed;
+      bottom: 92px;
+      right: 24px;
+      z-index: 10000;
+      background: rgba(255, 250, 245, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #9b6e48;
+      border: 1px solid #f0dccb;
+      box-shadow: 0 8px 20px -6px rgba(160, 120, 80, 0.3);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .music-tooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* ====== MAIN CARD ====== */
     .graduation-card {
       max-width: 1200px;
@@ -624,7 +718,6 @@
       .photo-slot:empty::after { bottom: 8px; font-size: 0.5rem; }
       .message-section { margin: 0 1rem 1.5rem; padding: 1.2rem 1.2rem 1.5rem; }
       .message-section p { font-size: 1.1rem; }
-      .loader-char { font-size: 4rem; }
       .loader-text { font-size: 1rem; padding: 0.5rem 1.5rem; }
       .photo-modal { padding: 1.8rem 1.2rem 1.4rem; border-radius: 2rem; }
       .photo-modal .modal-message { font-size: 1rem; }
@@ -632,6 +725,8 @@
       .photo-modal .modal-message::after { font-size: 2rem; }
       .photo-modal .modal-message::before { left: -6px; top: -12px; }
       .photo-modal .modal-message::after { right: -6px; bottom: -20px; }
+      .music-btn { width: 50px; height: 50px; font-size: 1.4rem; bottom: 18px; right: 18px; }
+      .music-tooltip { bottom: 78px; right: 18px; font-size: 0.65rem; }
     }
 
     @media (max-width: 480px) {
@@ -648,6 +743,18 @@
   </style>
 </head>
 <body>
+  <!-- ============================================================
+       🎵 YOUR OWN SONG — PASTE YOUR AUDIO URL HERE
+       - Local file:     src="my-song.mp3"
+       - Online file:    src="https://example.com/my-song.mp3"
+       - Google Drive:   src="https://drive.google.com/uc?export=download&id=YOUR_FILE_ID"
+       The `loop` attribute makes it repeat forever.
+  ============================================================ -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
   <!-- ====== SAKURA PETALS (JS generated) ====== -->
   <div class="sakura-layer" id="sakuraLayer"></div>
 
@@ -668,6 +775,12 @@
     </div>
   </div>
 
+  <!-- ====== MUSIC PLAYER BUTTON ====== -->
+  <div class="music-tooltip" id="musicTooltip">🎵 tap for music</div>
+  <button class="music-btn" id="musicBtn" aria-label="Toggle background music" title="Play / pause background music">
+    <span class="music-note" id="musicNote">🎵</span>
+  </button>
+
   <!-- ====== MAIN CARD ====== -->
   <div class="graduation-card">
     <!-- HEADER -->
@@ -684,11 +797,11 @@
     <div class="gallery-section">
       <div class="gallery-title">moments & memories</div>
       <div class="gallery-grid" id="photoGallery">
-        <div class="photo-slot" data-slot="1" style="background-image: url('');" data-message=""></div>
-        <div class="photo-slot" data-slot="2" style="background-image: url('');" data-message=""></div>
-        <div class="photo-slot" data-slot="3" style="background-image: url('');" data-message=""></div>
-        <div class="photo-slot" data-slot="4" style="background-image: url('');" data-message=""></div>
-        <div class="photo-slot" data-slot="5" style="background-image: url('');" data-message=""></div>
+        <div class="photo-slot" data-slot="1" style="background-image: url('');"></div>
+        <div class="photo-slot" data-slot="2" style="background-image: url('');"></div>
+        <div class="photo-slot" data-slot="3" style="background-image: url('');"></div>
+        <div class="photo-slot" data-slot="4" style="background-image: url('');"></div>
+        <div class="photo-slot" data-slot="5" style="background-image: url('');"></div>
       </div>
     </div>
 
@@ -775,12 +888,88 @@
     })();
 
     // ============================================================
-    // 4. PHOTO GALLERY + POPUP MODAL
+    // 4. BACKGROUND MUSIC — plays YOUR OWN SONG
+    //    Just set the src in the <audio id="bgMusic"> tag above.
+    // ============================================================
+    (function() {
+      const musicBtn  = document.getElementById('musicBtn');
+      const musicNote = document.getElementById('musicNote');
+      const tooltip   = document.getElementById('musicTooltip');
+      const bgMusic   = document.getElementById('bgMusic');
+
+      // 🔊 Adjust volume here (0.0 – 1.0)
+      bgMusic.volume = 0.5;
+
+      let isPlaying = false;
+
+      function playMusic() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.classList.add('playing');
+          musicNote.textContent = '🎶';
+        }).catch(err => {
+          // Autoplay was blocked — user must tap the button.
+          console.log('Autoplay blocked. Tap the music button to start:', err);
+        });
+      }
+
+      function pauseMusic() {
+        bgMusic.pause();
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
+        musicNote.textContent = '🎵';
+      }
+
+      function toggleMusic() {
+        if (isPlaying) pauseMusic();
+        else playMusic();
+      }
+
+      musicBtn.addEventListener('click', toggleMusic);
+
+      // Keep the button state in sync if the song ends or errors
+      bgMusic.addEventListener('play', () => {
+        isPlaying = true;
+        musicBtn.classList.add('playing');
+        musicNote.textContent = '🎶';
+      });
+      bgMusic.addEventListener('pause', () => {
+        isPlaying = false;
+        musicBtn.classList.remove('playing');
+        musicNote.textContent = '🎵';
+      });
+
+      // Tooltip on load & hover
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          tooltip.classList.add('show');
+          setTimeout(() => tooltip.classList.remove('show'), 3200);
+        }, 3400);
+      });
+      musicBtn.addEventListener('mouseenter', () => {
+        tooltip.textContent = isPlaying ? '⏸ tap to pause' : '🎵 tap for music';
+        tooltip.classList.add('show');
+      });
+      musicBtn.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+
+      // Try to auto-start after the loader hides
+      setTimeout(() => { if (!isPlaying) playMusic(); }, 3500);
+
+      // Fallback: start on the first user click anywhere
+      document.addEventListener('click', function firstClick() {
+        if (!isPlaying) playMusic();
+      }, { once: true });
+
+      // Expose for console tinkering
+      window.graciousMusic = { playMusic, pauseMusic, toggleMusic };
+    })();
+
+    // ============================================================
+    // 5. PHOTO GALLERY + POPUP MODAL
     // ============================================================
     (function() {
       // ----------------------------------------------------------
       // PASTE YOUR 4-5 IMAGE URLs HERE
-      // Also customise the popup message for each photo!
       // ----------------------------------------------------------
       const imageUrls = [
         "", // slot 1
@@ -792,11 +981,11 @@
 
       // Custom popup messages for each photo (editable!)
       const photoMessages = [
-        "The day you started this journey, I knew you'd shine. Every step you took was a step toward greatness. I'm so proud of the person you've become, SIZ!",
+        "The day you started this journey, I knew you'd shine. Every step you took was a step toward greatness. I'm so proud of the person you've become, Gracious!",
         "Remember all those late nights and early mornings? They were worth it. You've proven that dedication and faith can move mountains. Keep shining!",
         "You've always been the light in our family — now the whole world gets to see it. Go chase those dreams, because you were born to fly.",
         "From little sister to graduate — you've grown into someone truly remarkable. The world is yours, and I can't wait to see where you go next.",
-        "This is just the beginning, SIZ. Your story is only getting started. Dream big, laugh often, and never forget how loved you are."
+        "This is just the beginning, Gracious. Your story is only getting started. Dream big, laugh often, and never forget how loved you are."
       ];
 
       const signatures = [
@@ -807,7 +996,6 @@
         "— With all my heart"
       ];
 
-      // Set up photo slots
       const slots = document.querySelectorAll('.photo-slot');
       const modalOverlay = document.getElementById('photoModalOverlay');
       const modalCloseBtn = document.getElementById('modalCloseBtn');
@@ -825,11 +1013,11 @@
         });
       }
 
-      // Open modal with the clicked photo's info
       function openModal(index) {
-        // Set the preview image
         if (imageUrls[index] && imageUrls[index].trim() !== '') {
           modalPhotoPreview.style.backgroundImage = `url('${imageUrls[index]}')`;
+          modalPhotoPreview.style.display = 'block';
+          modalPhotoPreview.textContent = '';
         } else {
           modalPhotoPreview.style.backgroundImage = 'none';
           modalPhotoPreview.style.background = '#faf1e9';
@@ -842,51 +1030,41 @@
           modalPhotoPreview.style.opacity = '0.6';
         }
 
-        // Set message and signature
         modalMessage.textContent = photoMessages[index] || "You are amazing, Gracious! Keep shining bright.";
         modalSignature.textContent = signatures[index] || "— With love";
 
-        // Show modal
         modalOverlay.classList.add('active');
         document.body.style.overflow = 'hidden';
       }
 
-      // Close modal
       function closeModal() {
         modalOverlay.classList.remove('active');
         document.body.style.overflow = '';
-        // Reset preview styling (will be set fresh next time)
         modalPhotoPreview.style.display = 'block';
         modalPhotoPreview.style.alignItems = '';
         modalPhotoPreview.style.justifyContent = '';
         modalPhotoPreview.textContent = '';
       }
 
-      // Attach click events to slots
       slots.forEach((slot, index) => {
         slot.addEventListener('click', (e) => {
           e.stopPropagation();
-          // If empty, let the user add an image via prompt
           if (!imageUrls[index] || imageUrls[index].trim() === '') {
             const newUrl = prompt(`✨ Add an image for photo slot ${index+1} (leave empty to cancel):`, '');
             if (newUrl !== null && newUrl.trim() !== '') {
               imageUrls[index] = newUrl.trim();
               applyPhotos();
-              // After setting, open the modal to show the message
               setTimeout(() => openModal(index), 150);
             } else if (newUrl !== null && newUrl.trim() === '') {
-              // If user just clicked OK with empty, still show the message
               openModal(index);
             }
           } else {
-            // Image exists — open modal
             openModal(index);
           }
         });
         slot.title = `Click to view memory ${index+1}`;
       });
 
-      // Close modal events
       modalCloseBtn.addEventListener('click', closeModal);
       modalOverlay.addEventListener('click', (e) => {
         if (e.target === modalOverlay) closeModal();
@@ -897,10 +1075,8 @@
         }
       });
 
-      // Initialize
       applyPhotos();
 
-      // Expose to console for easy editing
       window.graciousGallery = {
         imageUrls,
         photoMessages,
@@ -910,10 +1086,11 @@
     })();
 
     // ============================================================
-    // 5. EXTRA ANIME MAGIC: console greeting
+    // 6. CONSOLE GREETING
     // ============================================================
-    (function extraAnimeMagic() {
+    (function() {
       console.log('%c🌸 Anime graduation page for Gracious — Class of 2026! 🌸', 'background: #fbe9d7; color: #8b5e3c; font-size: 16px; padding: 8px 16px; border-radius: 100px;');
+      console.log('🎵 Put YOUR song URL inside the <audio id="bgMusic"> tag to play your own music.');
       console.log('📸 Click any photo circle to open a heartfelt message.');
       console.log('💡 Edit imageUrls and photoMessages in the script to personalise everything.');
     })();
